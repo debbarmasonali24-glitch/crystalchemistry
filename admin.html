@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en" data-office-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Admin Suite | Crystal Chemistry Classes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- =========================================================
+     EXECUTIVE SIGN-IN GATE
+     ========================================================= -->
+<div class="auth-gate" id="authGate">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo-wrap">
+                <img src="LOGO.png" alt="Crystal Chemistry Classes">
+            </div>
+            <span class="auth-pill"><i class="fa-solid fa-shield-halved"></i> Executive Control Suite</span>
+            <h1>Admin Workspace</h1>
+            <p>Sign in to manage Crystal Chemistry Classes content, courses, enquiries, and site settings.</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-auth-tab="passcode">Office Passcode</button>
+            <button type="button" class="auth-tab" data-auth-tab="firebase">Firebase Admin</button>
+        </div>
+
+        <div class="auth-error" id="authError"></div>
+
+        <form id="passcodeLoginForm">
+            <div class="field">
+                <label for="adminPasscodeInput">Executive Passcode</label>
+                <input type="password" id="adminPasscodeInput" class="input" placeholder="Enter passcode (default: CRYSTAL2026)" required>
+                <small class="help">Default passcode is <code class="mono">CRYSTAL2026</code> — you can change it anytime inside Settings.</small>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Unlock Admin Panel
+            </button>
+        </form>
+
+        <form id="firebaseLoginForm" style="display:none;">
+            <div class="field">
+                <label for="fbEmail">Firebase Admin Email</label>
+                <input type="email" id="fbEmail" class="input" placeholder="admin@crystalchemistry.com" required>
+            </div>
+            <div class="field">
+                <label for="fbPassword">Password</label>
+                <input type="password" id="fbPassword" class="input" placeholder="Enter Firebase password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Sign In &amp; Connect Cloud
+            </button>
+        </form>
+
+        <div class="auth-hint">
+            <span>Crystal Chemistry Classes</span>
+            <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Website</a>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MAIN OFFICE SHELL
+     ========================================================= -->
+<div class="office-shell" id="officeShell" style="display:none;">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="office-sidebar" id="officeSidebar">
+        <div class="sidebar-brand">
+            <img src="LOGO.png" alt="Logo" id="sidebarBrandLogo">
+            <div class="sidebar-brand-text">
+                <h2 id="sidebarBrandTitle">CRYSTAL</h2>
+                <span>Executive Suite</span>
+            </div>
+            <button type="button" class="mobile-sidebar-close" id="mobileSidebarCloseBtn" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <div class="nav-group-label">Command Center</div>
+            <button class="nav-item active" data-view="overview">
+                <span class="nav-item-left"><i class="fa-solid fa-gauge-high"></i> Overview</span>
+            </button>
+            <button class="nav-item" data-view="enquiries">
+                <span class="nav-item-left"><i class="fa-solid fa-inbox"></i> Enquiries &amp; CRM</span>
+                <span class="nav-badge" id="badgeNewEnquiries">0</span>
+            </button>
+
+            <div class="nav-group-label">Website Content</div>
+            <button class="nav-item" data-view="header-notice">
+                <span class="nav-item-left"><i class="fa-solid fa-bullhorn"></i> Notice &amp; Header</span>
+            </button>
+            <button class="nav-item" data-view="hero-about">
+                <span class="nav-item-left"><i class="fa-solid fa-house-laptop"></i> Hero &amp; About</span>
+            </button>
+            <button class="nav-item" data-view="courses">
+                <span class="nav-item-left"><i class="fa-solid fa-book-open"></i> Courses Manager</span>
+                <span class="nav-badge" id="badgeCoursesCount">0</span>
+            </button>
+            <button class="nav-item" data-view="achievers">
+                <span class="nav-item-left"><i class="fa-solid fa-trophy"></i> Achievers Hall</span>
+                <span class="nav-badge" id="badgeAchieversCount">0</span>
+            </button>
+            <button class="nav-item" data-view="gallery">
+                <span class="nav-item-left"><i class="fa-solid fa-photo-film"></i> Media Gallery</span>
+                <span class="nav-badge" id="badgeGalleryCount">0</span>
+            </button>
+            <button class="nav-item" data-view="contact-app">
+                <span class="nav-item-left"><i class="fa-solid fa-address-card"></i> Contact, App &amp; Social</span>
+            </button>
+
+            <div class="nav-group-label">System &amp; Controls</div>
+            <button class="nav-item" data-view="sections-theme">
+                <span class="nav-item-left"><i class="fa-solid fa-sliders"></i> Sections &amp; Theme</span>
+            </button>
+            <button class="nav-item" data-view="cloud-backup">
+                <span class="nav-item-left"><i class="fa-solid fa-cloud-arrow-up"></i> Cloud Sync &amp; Backup</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">TD</div>
+                <div class="user-meta">
+                    <strong id="sidebarAdminName">Tutan Sir</strong>
+                    <span id="sidebarAdminRole">Director &amp; Principal</span>
+                </div>
+            </div>
+            <div class="sidebar-actions">
+                <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site
+                </a>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="lockAdminBtn">
+                    <i class="fa-solid fa-lock"></i> Lock
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <div class="office-main">
+
+        <!-- TOP COMMAND BAR -->
+        <header class="office-topbar">
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="topbar-title-group">
+                    <h1 id="viewTitle">Executive Overview</h1>
+                    <p id="viewSubtitle">Real-time site status, quick switches, and institute metrics</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="theme-switcher" title="Switch Office Accent Color (White Background)">
+                    <button type="button" class="theme-dot active" data-office-palette="emerald" style="background:#0d6e52;" title="Imperial Emerald"></button>
+                    <button type="button" class="theme-dot" data-office-palette="burgundy" style="background:#881337;" title="Royal Burgundy"></button>
+                    <button type="button" class="theme-dot" data-office-palette="indigo" style="background:#3730a3;" title="Executive Indigo"></button>
+                    <button type="button" class="theme-dot" data-office-palette="obsidian" style="background:#18181b;" title="Obsidian Graphite"></button>
+                </div>
+
+                <div class="sync-pill" id="syncStatusPill">
+                    <span class="sync-dot"></span>
+                    <span class="sync-label" id="syncStatusText">Synced</span>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="saveAllBtn">
+                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENT PANELS -->
+        <main class="office-content">
+
+            <!-- 1. OVERVIEW -->
+            <section class="panel-view active" id="view-overview">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Active Courses</div>
+                            <div class="kpi-value" id="kpiCourses">0</div>
+                            <div class="kpi-sub" id="kpiCoursesSub">Synced to site &amp; form</div>
+                        </div>
+                        <div class="kpi-icon"><i class="fa-solid fa-book-open"></i></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Achievers</div>
+                            <div class="kpi-value" id="kpiAchievers">0</div>
+                            <div class="kpi-sub">Featured student results</div>
+                        </div>
+                        <div class="kpi-icon"><i class="fa-solid fa-trophy"></i></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Gallery Media</div>
+                            <div class="kpi-value" id="kpiGallery">0</div>
+                            <div class="kpi-sub" id="kpiGallerySub">Photos &amp; videos</div>
+                        </div>
+                        <div class="kpi-icon"><i class="fa-solid fa-images"></i></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Student Enquiries</div>
+                            <div class="kpi-value" id="kpiEnquiries">0</div>
+                            <div class="kpi-sub" id="kpiEnquiriesSub">0 awaiting follow-up</div>
+                        </div>
+                        <div class="kpi-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                    </div>
+                </div>
+
+                <div class="office-grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Recent Student Enquiries</h3>
+                                <p>Leads captured automatically from your admission enquiry form</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" data-jump="enquiries">View All →</button>
+                        </div>
+                        <div class="card-body" style="padding:0;">
+                            <div class="table-wrap" style="border:none;border-radius:0;">
+                                <table class="office-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Course</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overviewEnquiriesBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Master Quick Controls</h3>
+                                    <p>Instant switches affecting your live public portal</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="toggle-row">
+                                    <div>
+                                        <strong>Top Announcement Banner</strong>
+                                        <span>Display urgent admission notice above navbar</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="quickNoticeToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-row">
+                                    <div>
+                                        <strong>Maintenance Mode</strong>
+                                        <span>Temporarily replace site with update screen</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="quickMaintToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-row">
+                                    <div>
+                                        <strong>Welcome Loading Screen</strong>
+                                        <span>Show animated logo preloader on visit</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="quickLoaderToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Quick Actions</h3>
+                                    <p>Jump straight to common tasks</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-actions-grid">
+                                    <button type="button" class="quick-tile" id="qaAddCourse">
+                                        <i class="fa-solid fa-circle-plus"></i>
+                                        <strong>Add New Course</strong>
+                                        <span>Create program card</span>
+                                    </button>
+                                    <button type="button" class="quick-tile" id="qaAddAchiever">
+                                        <i class="fa-solid fa-award"></i>
+                                        <strong>Add Achiever</strong>
+                                        <span>Publish student result</span>
+                                    </button>
+                                    <button type="button" class="quick-tile" id="qaAddMedia">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <strong>Upload to Gallery</strong>
+                                        <span>Add photo or video</span>
+                                    </button>
+                                    <button type="button" class="quick-tile" data-jump="cloud-backup">
+                                        <i class="fa-solid fa-download"></i>
+                                        <strong>Export Backup</strong>
+                                        <span>Download site JSON</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ENQUIRIES & CRM -->
+            <section class="panel-view" id="view-enquiries">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Student Enquiries &amp; Admission Leads</h3>
+                            <p>Every submission from <code class="mono">index form.html</code> is logged here automatically</p>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-secondary btn-sm" id="exportEnquiriesCsvBtn">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                            <button type="button" class="btn btn-primary btn-sm" id="addManualEnquiryBtn">
+                                <i class="fa-solid fa-plus"></i> Add Walk-in / Call Lead
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-toolbar">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="enquirySearchInput" class="input" placeholder="Search by student name, mobile, or course...">
+                            </div>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                <select id="enquiryStatusFilter" class="select" style="width:auto;min-width:160px;">
+                                    <option value="all">All Statuses</option>
+                                    <option value="New">New</option>
+                                    <option value="Contacted">Contacted</option>
+                                    <option value="Enrolled">Enrolled</option>
+                                    <option value="Archived">Archived</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="office-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID &amp; Date</th>
+                                        <th>Student Name</th>
+                                        <th>Mobile</th>
+                                        <th>Class &amp; Course</th>
+                                        <th>Message</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="enquiriesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. NOTICE BANNER & HEADER -->
+            <section class="panel-view" id="view-header-notice">
+                <div class="office-grid-equal">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Top Announcement Banner</h3>
+                                <p>Highlight admissions, exam dates, or holiday notices</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="toggle-row">
+                                <div>
+                                    <strong>Show Notice Banner</strong>
+                                    <span>Visible across the very top of index.html</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="noticeEnabled">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-grid" style="margin-top:16px;">
+                                <div class="field">
+                                    <label>Badge Tag</label>
+                                    <input type="text" class="input" id="noticeBadge" placeholder="ADMISSIONS OPEN">
+                                </div>
+                                <div class="field">
+                                    <label>Banner Color Style</label>
+                                    <select class="select" id="noticeStyle">
+                                        <option value="emerald">Executive Emerald</option>
+                                        <option value="amber">Warm Amber Alert</option>
+                                        <option value="crimson">Urgent Crimson</option>
+                                        <option value="slate">Dark Obsidian</option>
+                                    </select>
+                                </div>
+                                <div class="field full">
+                                    <label>Announcement Message</label>
+                                    <textarea class="textarea" id="noticeText"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label>Button / Link Label</label>
+                                    <input type="text" class="input" id="noticeCtaText" placeholder="Apply Now">
+                                </div>
+                                <div class="field">
+                                    <label>Link Destination</label>
+                                    <input type="text" class="input" id="noticeCtaLink" placeholder="index form.html">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Brand Identity &amp; Header</h3>
+                                <p>Controls logo, institute name, header phones, and APK button</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="field">
+                                <label>Institute Logo</label>
+                                <div class="media-picker">
+                                    <img src="LOGO.png" alt="Logo preview" class="media-thumb" id="brandLogoPreview">
+                                    <div class="media-picker-controls">
+                                        <input type="text" class="input" id="brandLogo" placeholder="LOGO.png or image URL">
+                                        <div class="media-picker-actions">
+                                            <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                                <i class="fa-solid fa-upload"></i> Upload Image
+                                                <input type="file" accept="image/*" hidden data-upload-target="brandLogo" data-preview-target="brandLogoPreview">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Brand Main Title</label>
+                                    <input type="text" class="input" id="brandName">
+                                </div>
+                                <div class="field">
+                                    <label>Brand Subtitle</label>
+                                    <input type="text" class="input" id="brandSubtitle">
+                                </div>
+                                <div class="field">
+                                    <label>Founder / Byline</label>
+                                    <input type="text" class="input" id="brandByline">
+                                </div>
+                                <div class="field">
+                                    <label>Android APK Filename / URL</label>
+                                    <input type="text" class="input" id="brandApkFile">
+                                    <div class="media-picker-actions" style="margin-top:6px;">
+                                        <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload APK to Firebase
+                                            <input type="file" accept=".apk,application/vnd.android.package-archive" hidden id="apkFirebaseUploadInput">
+                                        </label>
+                                        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                                            <i class="fa-brands fa-google-drive"></i> Upload APK to Drive
+                                            <input type="file" accept=".apk,application/vnd.android.package-archive" hidden id="apkDriveUploadInput">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label>Header Phone 1 (Display)</label>
+                                    <input type="text" class="input" id="brandPhone1">
+                                </div>
+                                <div class="field">
+                                    <label>Header Phone 1 (Dial Link)</label>
+                                    <input type="text" class="input" id="brandPhone1Raw">
+                                </div>
+                                <div class="field">
+                                    <label>Header Phone 2 (Display)</label>
+                                    <input type="text" class="input" id="brandPhone2">
+                                </div>
+                                <div class="field">
+                                    <label>Header Phone 2 (Dial Link)</label>
+                                    <input type="text" class="input" id="brandPhone2Raw">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HERO & ABOUT -->
+            <section class="panel-view" id="view-hero-about">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Hero Banner Section</h3>
+                            <p>Main headline, call-to-action buttons, and featured teacher portrait</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Top Tag Label</label>
+                                <input type="text" class="input" id="heroLabel">
+                            </div>
+                            <div class="field">
+                                <label>Floating Platform Badge</label>
+                                <input type="text" class="input" id="heroFloatingTag">
+                            </div>
+                            <div class="field">
+                                <label>Heading Prefix</label>
+                                <input type="text" class="input" id="heroHeadingPrefix">
+                            </div>
+                            <div class="field">
+                                <label>Highlighted Heading</label>
+                                <input type="text" class="input" id="heroHeadingHighlight">
+                            </div>
+                            <div class="field full">
+                                <label>Hero Description</label>
+                                <textarea class="textarea" id="heroDescription"></textarea>
+                            </div>
+                            <div class="field">
+                                <label>Primary Button Text</label>
+                                <input type="text" class="input" id="heroPriText">
+                            </div>
+                            <div class="field">
+                                <label>Primary Button Link</label>
+                                <input type="text" class="input" id="heroPriLink">
+                            </div>
+                            <div class="field">
+                                <label>Secondary Button Text</label>
+                                <input type="text" class="input" id="heroSecText">
+                            </div>
+                            <div class="field">
+                                <label>Secondary Button Link</label>
+                                <input type="text" class="input" id="heroSecLink">
+                            </div>
+                            <div class="field">
+                                <label>Teacher Floating Name</label>
+                                <input type="text" class="input" id="heroTeacherName">
+                            </div>
+                            <div class="field">
+                                <label>Image Caption Title</label>
+                                <input type="text" class="input" id="heroCaptionTitle">
+                            </div>
+                            <div class="field full">
+                                <label>Hero Teacher Portrait</label>
+                                <div class="media-picker">
+                                    <img src="IMG_1030.PNG" alt="Hero preview" class="media-thumb" id="heroImagePreview">
+                                    <div class="media-picker-controls">
+                                        <input type="text" class="input" id="heroImage">
+                                        <div class="media-picker-actions">
+                                            <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                                <i class="fa-solid fa-upload"></i> Upload Portrait
+                                                <input type="file" accept="image/*" hidden data-upload-target="heroImage" data-preview-target="heroImagePreview">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>About Institute Section</h3>
+                            <p>Edit institute story, teacher photo, and the 3 key highlight cards</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Section Label</label>
+                                <input type="text" class="input" id="aboutLabel">
+                            </div>
+                            <div class="field">
+                                <label>CTA Button Text</label>
+                                <input type="text" class="input" id="aboutCtaText">
+                            </div>
+                            <div class="field">
+                                <label>Heading Prefix</label>
+                                <input type="text" class="input" id="aboutHeadingPrefix">
+                            </div>
+                            <div class="field">
+                                <label>Highlighted Heading</label>
+                                <input type="text" class="input" id="aboutHeadingHighlight">
+                            </div>
+                            <div class="field full">
+                                <label>Paragraph 1</label>
+                                <textarea class="textarea" id="aboutP1"></textarea>
+                            </div>
+                            <div class="field full">
+                                <label>Paragraph 2</label>
+                                <textarea class="textarea" id="aboutP2"></textarea>
+                            </div>
+                            <div class="field full">
+                                <label>About Section Photo</label>
+                                <div class="media-picker">
+                                    <img src="IMG_1030.PNG" alt="About preview" class="media-thumb" id="aboutImagePreview">
+                                    <div class="media-picker-controls">
+                                        <input type="text" class="input" id="aboutImage">
+                                        <div class="media-picker-actions">
+                                            <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                                <i class="fa-solid fa-upload"></i> Upload Photo
+                                                <input type="file" accept="image/*" hidden data-upload-target="aboutImage" data-preview-target="aboutImagePreview">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 style="font-size:13.5px;margin:12px 0 10px;color:var(--text-primary);">About Highlight Cards (3 Items)</h4>
+                        <div class="form-grid-3" id="aboutHighlightsContainer"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. COURSES MANAGER -->
+            <section class="panel-view" id="view-courses">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Courses Section Heading</h3>
+                            <p>Customize the heading shown above the courses grid</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid-3">
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Section Label</label>
+                                <input type="text" class="input" id="coursesLabel">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Heading Prefix</label>
+                                <input type="text" class="input" id="coursesHeadingPrefix">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Highlighted Word</label>
+                                <input type="text" class="input" id="coursesHeadingHighlight">
+                            </div>
+                            <div class="field full" style="margin-top:12px;margin-bottom:0;">
+                                <label>Section Description</label>
+                                <input type="text" class="input" id="coursesDescription">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Academic Programs &amp; Courses</h3>
+                            <p>Changes here automatically update both <code class="mono">index.html</code> cards and the <code class="mono">index form.html</code> dropdown</p>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="addCourseBtn">
+                            <i class="fa-solid fa-plus"></i> Add Course
+                        </button>
+                    </div>
+                    <div class="card-body" style="padding:0;">
+                        <div class="table-wrap" style="border:none;border-radius:0;">
+                            <table class="office-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cover</th>
+                                        <th>Course Title &amp; Badge</th>
+                                        <th>Category</th>
+                                        <th>Enquiry Option</th>
+                                        <th>Visibility</th>
+                                        <th>Order &amp; Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coursesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. ACHIEVERS HALL -->
+            <section class="panel-view" id="view-achievers">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Achievers Section Heading</h3>
+                            <p>Title and intro text for the student results showcase</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid-3">
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Section Label</label>
+                                <input type="text" class="input" id="achLabel">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Heading Prefix</label>
+                                <input type="text" class="input" id="achHeadingPrefix">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Highlighted Word</label>
+                                <input type="text" class="input" id="achHeadingHighlight">
+                            </div>
+                            <div class="field full" style="margin-top:12px;margin-bottom:0;">
+                                <label>Description</label>
+                                <input type="text" class="input" id="achDescription">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Achiever Filter Categories</h3>
+                            <p>Create, rename, or remove filter tabs shown above Achievers on <code class="mono">index.html</code> (e.g. Board Topper, Joint Entrance, NEET)</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+                            <input type="text" class="input" id="newAchCategoryInput" placeholder="Add new filter category (e.g. Board Topper, Joint Entrance, CUET)" style="flex:1;min-width:240px;">
+                            <button type="button" class="btn btn-primary btn-sm" id="addAchCategoryBtn">
+                                <i class="fa-solid fa-plus"></i> Add Filter Category
+                            </button>
+                        </div>
+                        <div id="achCategoriesList" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Student Achievers Gallery</h3>
+                            <p>Add, edit, hide, or delete top performers</p>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                            <select id="adminAchieverFilter" class="select" style="width:auto;">
+                                <option value="all">All Categories</option>
+                            </select>
+                            <button type="button" class="btn btn-primary btn-sm" id="addAchieverBtn">
+                                <i class="fa-solid fa-plus"></i> Add Student Achiever
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="admin-media-grid" id="achieversAdminGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. MEDIA GALLERY -->
+            <section class="panel-view" id="view-gallery">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Gallery Section Heading</h3>
+                            <p>Controls heading for photos and videos section</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid-3">
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Section Label</label>
+                                <input type="text" class="input" id="galLabel">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Heading Prefix</label>
+                                <input type="text" class="input" id="galHeadingPrefix">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label>Highlighted Word</label>
+                                <input type="text" class="input" id="galHeadingHighlight">
+                            </div>
+                            <div class="field full" style="margin-top:12px;margin-bottom:0;">
+                                <label>Description</label>
+                                <input type="text" class="input" id="galDescription">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Photos &amp; Videos</h3>
+                            <p>Manage academy event photos and classroom video clips</p>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <select id="adminGalleryFilter" class="select" style="width:auto;">
+                                <option value="all">All Media</option>
+                                <option value="photo">Photos Only</option>
+                                <option value="video">Videos Only</option>
+                            </select>
+                            <button type="button" class="btn btn-primary btn-sm" id="addMediaBtn">
+                                <i class="fa-solid fa-plus"></i> Add Photo / Video
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="admin-media-grid" id="galleryAdminGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. CONTACT, APP & SOCIAL -->
+            <section class="panel-view" id="view-contact-app">
+                <div class="office-grid-equal">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Contact &amp; WhatsApp Routing</h3>
+                                <p>Controls contact card, map embed, and enquiry WhatsApp target</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Section Label</label>
+                                    <input type="text" class="input" id="contactLabel">
+                                </div>
+                                <div class="field">
+                                    <label>WhatsApp Number (with country code)</label>
+                                    <input type="text" class="input mono" id="contactWhatsappNumber" placeholder="918837425217">
+                                </div>
+                                <div class="field">
+                                    <label>Display Phone</label>
+                                    <input type="text" class="input" id="contactDisplayPhone">
+                                </div>
+                                <div class="field">
+                                    <label>Dial Tel Link</label>
+                                    <input type="text" class="input mono" id="contactTelLink">
+                                </div>
+                                <div class="field full">
+                                    <label>WhatsApp CTA Button Text</label>
+                                    <input type="text" class="input" id="contactWaBtnText">
+                                </div>
+                                <div class="field full">
+                                    <label>Address (Plain Text for Footer)</label>
+                                    <input type="text" class="input" id="contactAddressPlain">
+                                </div>
+                                <div class="field full">
+                                    <label>Address (HTML with &lt;br&gt; for Contact Card)</label>
+                                    <textarea class="textarea" id="contactAddressHtml"></textarea>
+                                </div>
+                                <div class="field full">
+                                    <label>Google Maps Directions URL</label>
+                                    <input type="url" class="input" id="contactDirectionsUrl">
+                                </div>
+                                <div class="field full">
+                                    <label>Google Maps Embed URL</label>
+                                    <input type="url" class="input" id="contactMapEmbedUrl">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Social Media &amp; Footer</h3>
+                                    <p>Update official social handles and footer text</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="field">
+                                    <label><i class="fa-brands fa-instagram"></i> Instagram URL</label>
+                                    <input type="url" class="input" id="socialInstagram">
+                                </div>
+                                <div class="field">
+                                    <label><i class="fa-brands fa-facebook"></i> Facebook URL</label>
+                                    <input type="url" class="input" id="socialFacebook">
+                                </div>
+                                <div class="field">
+                                    <label><i class="fa-brands fa-youtube"></i> YouTube URL</label>
+                                    <input type="url" class="input" id="socialYoutube">
+                                </div>
+                                <div class="field">
+                                    <label>Footer Institute Summary</label>
+                                    <textarea class="textarea" id="footerAboutDesc"></textarea>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label>Copyright Line</label>
+                                        <input type="text" class="input" id="footerCopyright">
+                                    </div>
+                                    <div class="field">
+                                        <label>Footer Tagline</label>
+                                        <input type="text" class="input" id="footerTagline">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Mobile App Download Section</h3>
+                                    <p>Customize app showcase copy and store badges</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label>Heading Prefix</label>
+                                        <input type="text" class="input" id="appHeadingPrefix">
+                                    </div>
+                                    <div class="field">
+                                        <label>Highlighted Text</label>
+                                        <input type="text" class="input" id="appHeadingHighlight">
+                                    </div>
+                                    <div class="field full">
+                                        <label>App Description</label>
+                                        <textarea class="textarea" id="appDescription"></textarea>
+                                    </div>
+                                    <div class="field">
+                                        <label>Android Button Label</label>
+                                        <input type="text" class="input" id="appAndroidStrong">
+                                    </div>
+                                    <div class="field">
+                                        <label>Play Store Badge Label</label>
+                                        <input type="text" class="input" id="appPlayStrong">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. SECTIONS & THEME -->
+            <section class="panel-view" id="view-sections-theme">
+                <div class="office-grid-equal">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Section Visibility Controls</h3>
+                                <p>Instantly show or hide any section on your live website</p>
+                            </div>
+                        </div>
+                        <div class="card-body" id="sectionTogglesList"></div>
+                    </div>
+
+                    <div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Public Website Theme &amp; Meta</h3>
+                                    <p>Control public site browser title, color accent, and preloader</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="field">
+                                    <label>Browser Tab Title</label>
+                                    <input type="text" class="input" id="metaSiteTitle">
+                                </div>
+                                <div class="field">
+                                    <label>Public Website Color Accent</label>
+                                    <select class="select" id="metaPublicTheme">
+                                        <option value="default">Classic Crystal Blue (Original)</option>
+                                        <option value="emerald">Executive Emerald</option>
+                                        <option value="indigo">Royal Indigo</option>
+                                        <option value="crimson">Academic Crimson</option>
+                                    </select>
+                                </div>
+                                <div class="toggle-row">
+                                    <div>
+                                        <strong>Show Animated Loading Screen</strong>
+                                        <span>Displays logo spinner briefly when page loads</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="metaShowLoader">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Maintenance Mode Screen</h3>
+                                    <p>Lock public visitors out during updates</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="toggle-row">
+                                    <div>
+                                        <strong>Enable Maintenance Mode</strong>
+                                        <span>Public visitors see maintenance notice instead of site</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="metaMaintenanceMode">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="field" style="margin-top:14px;">
+                                    <label>Maintenance Headline</label>
+                                    <input type="text" class="input" id="metaMaintTitle">
+                                </div>
+                                <div class="field">
+                                    <label>Maintenance Message</label>
+                                    <textarea class="textarea" id="metaMaintMsg"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. CLOUD SYNC & BACKUP -->
+            <section class="panel-view" id="view-cloud-backup">
+                <div class="office-grid-equal">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Firebase Cloud Sync</h3>
+                                <p>Push or pull live configuration with project <code class="mono">chemistry-5808b</code></p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="toggle-row" style="background:var(--bg-canvas);">
+                                <div>
+                                    <strong id="cloudStatusTitle">Checking Firebase Bridge...</strong>
+                                    <span id="cloudStatusSub">Works over http(s):// when Firestore rules allow access</span>
+                                </div>
+                                <span class="badge badge-gray" id="cloudStatusBadge">Standby</span>
+                            </div>
+
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                                <button type="button" class="btn btn-primary" id="pushCloudBtn">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Push Config to Firestore
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="pullCloudBtn">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i> Pull Config from Firestore
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="pullCloudEnquiriesBtn">
+                                    <i class="fa-solid fa-rotate"></i> Sync Cloud Enquiries
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Backup, Restore &amp; Security</h3>
+                                <p>Download JSON snapshots, restore settings, or update passcode</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+                                <button type="button" class="btn btn-soft" id="exportJsonBtn">
+                                    <i class="fa-solid fa-file-export"></i> Export Full Site JSON
+                                </button>
+                                <label class="btn btn-secondary" style="cursor:pointer;">
+                                    <i class="fa-solid fa-file-import"></i> Import JSON Backup
+                                    <input type="file" accept=".json,application/json" hidden id="importJsonInput">
+                                </label>
+                                <button type="button" class="btn btn-danger-outline" id="resetDefaultsBtn">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset to Defaults
+                                </button>
+                            </div>
+
+                            <hr style="border:none;border-top:1px solid var(--border-subtle);margin:18px 0;">
+
+                            <h4 style="font-size:14px;margin-bottom:12px;">Admin Access Profile</h4>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Admin Display Name</label>
+                                    <input type="text" class="input" id="adminProfileName">
+                                </div>
+                                <div class="field">
+                                    <label>Role Title</label>
+                                    <input type="text" class="input" id="adminProfileRole">
+                                </div>
+                                <div class="field full">
+                                    <label>New Executive Passcode</label>
+                                    <input type="password" class="input" id="adminNewPasscode" placeholder="Leave blank to keep current passcode">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" id="updateAuthProfileBtn">
+                                <i class="fa-solid fa-key"></i> Update Admin Profile &amp; Passcode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GOOGLE DRIVE STORAGE CARD -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fa-brands fa-google-drive" style="color:var(--accent);margin-right:6px;"></i>Google Drive API Storage</h3>
+                            <p>Store gallery photos, classroom videos, Android APK, and JSON site backups directly in your Google Drive</p>
+                        </div>
+                        <span class="badge badge-gray" id="gdriveStatusBadge">Not Connected</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="toggle-row" style="background:var(--bg-canvas);">
+                            <div>
+                                <strong id="gdriveStatusTitle">Google Drive Disconnected</strong>
+                                <span id="gdriveStatusSub">Paste your Google OAuth Client ID below and click Connect Google Drive</span>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="btn btn-primary btn-sm" id="connectGdriveBtn">
+                                    <i class="fa-brands fa-google-drive"></i> Connect Google Drive
+                                </button>
+                                <button type="button" class="btn btn-danger-outline btn-sm" id="disconnectGdriveBtn" style="display:none;">
+                                    Disconnect
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-grid" style="margin-top:16px;">
+                            <div class="field full">
+                                <label for="gdriveClientId">Google OAuth 2.0 Client ID *</label>
+                                <input type="text" class="input mono" id="gdriveClientId" value="1015865844515-t4sj5ulrfu9p0kkuj3lunpikojodt2ls.apps.googleusercontent.com" placeholder="1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com">
+                                <small class="help">Created in Google Cloud Console (Web application OAuth Client ID with Google Drive API enabled).</small>
+                            </div>
+                            <div class="field">
+                                <label for="gdriveFolderName">Storage Folder Name</label>
+                                <input type="text" class="input" id="gdriveFolderName" placeholder="Crystal Chemistry Classes Storage">
+                                <small class="help">Auto-created in your Drive if no Folder ID is given.</small>
+                            </div>
+                            <div class="field">
+                                <label for="gdriveFolderId">Target Folder ID or Link (Optional)</label>
+                                <input type="text" class="input mono" id="gdriveFolderId" placeholder="Leave blank to auto-create folder">
+                            </div>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div>
+                                <strong>Make Uploaded Media Public ("Anyone with link")</strong>
+                                <span>Recommended so website visitors on index.html can view uploaded photos, videos, and APK</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="gdriveMakePublic" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div>
+                                <strong>Auto-Upload New Admin Images to Google Drive</strong>
+                                <span>When connected, image upload buttons save to Google Drive instead of localStorage base64</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="gdriveAutoUploadMedia">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                            <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload File to Drive
+                                <input type="file" hidden id="gdriveDirectFileInput">
+                            </label>
+                            <button type="button" class="btn btn-soft btn-sm" id="backupJsonGdriveBtn">
+                                <i class="fa-solid fa-floppy-disk"></i> Backup Site JSON to Drive
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="refreshGdriveFilesBtn">
+                                <i class="fa-solid fa-folder-open"></i> Load Drive Files
+                            </button>
+                        </div>
+
+                        <div id="gdriveProgressWrap" style="display:none;margin-top:14px;">
+                            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--text-secondary);">
+                                <span id="gdriveProgressLabel">Uploading to Google Drive...</span>
+                                <span id="gdriveProgressPct">0%</span>
+                            </div>
+                            <div style="height:8px;border-radius:999px;background:var(--bg-subtle);overflow:hidden;">
+                                <div id="gdriveProgressBar" style="height:100%;width:0%;background:var(--accent);transition:width 0.15s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap" style="margin-top:16px;">
+                            <table class="office-table">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type &amp; Size</th>
+                                        <th>Modified</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gdriveFilesTableBody">
+                                    <tr>
+                                        <td colspan="4" style="text-align:center;padding:24px;color:var(--text-muted);">
+                                            Connect Google Drive and click <strong>Load Drive Files</strong> to view stored files.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <details style="margin-top:16px;border:1px solid var(--border-light);border-radius:10px;padding:12px 14px;background:var(--bg-canvas);font-size:12.5px;color:var(--text-secondary);">
+                            <summary style="cursor:pointer;font-weight:700;color:var(--text-primary);">How to get your Google Drive OAuth Client ID (4 quick steps)</summary>
+                            <ol style="margin:10px 0 0 18px;line-height:1.7;">
+                                <li>Open <a href="https://console.cloud.google.com/" target="_blank" style="color:var(--accent);font-weight:600;">Google Cloud Console</a> and select your project (e.g. <code class="mono">chemistry-5808b</code>).</li>
+                                <li>Go to <strong>APIs &amp; Services → Library</strong>, search for <strong>Google Drive API</strong>, and click <strong>Enable</strong>.</li>
+                                <li>Go to <strong>APIs &amp; Services → OAuth consent screen</strong> (External), save app info, and add your Google account under <strong>Test users</strong>.</li>
+                                <li>Go to <strong>Credentials → Create Credentials → OAuth client ID → Web application</strong>, add your site URL (e.g. <code class="mono">http://localhost:5500</code> or your hosted <code class="mono">https://</code> domain) under <strong>Authorized JavaScript origins</strong>, and paste the Client ID above.</li>
+                            </ol>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- =========================================================
+     COURSE MODAL
+     ========================================================= -->
+<div class="modal-backdrop" id="courseModal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="courseModalTitle">Add Course</h3>
+            <button type="button" class="btn btn-secondary btn-icon" data-close-modal="courseModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="courseForm">
+            <div class="modal-body">
+                <input type="hidden" id="courseEditIndex">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Course Title *</label>
+                        <input type="text" class="input" id="courseTitle" placeholder="e.g. Class 12" required>
+                    </div>
+                    <div class="field">
+                        <label>Form Option Label *</label>
+                        <input type="text" class="input" id="courseFormOption" placeholder="e.g. Class 12 Chemistry" required>
+                    </div>
+                    <div class="field">
+                        <label>Category Tag</label>
+                        <input type="text" class="input" id="courseCategory" placeholder="e.g. ADVANCED CHEMISTRY">
+                    </div>
+                    <div class="field">
+                        <label>Cover Overlay Badge</label>
+                        <input type="text" class="input" id="courseBadge" placeholder="e.g. CLASS 12">
+                    </div>
+                    <div class="field full">
+                        <label>Description</label>
+                        <textarea class="textarea" id="courseDesc" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Button Text</label>
+                        <input type="text" class="input" id="courseBtnText" value="Explore Course">
+                    </div>
+                    <div class="field">
+                        <label>Status</label>
+                        <select class="select" id="courseActive">
+                            <option value="true">Active (Visible)</option>
+                            <option value="false">Hidden</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>Cover Image (Path, URL, or Upload)</label>
+                        <div class="media-picker">
+                            <img src="8.png" alt="Course cover" class="media-thumb" id="courseImgPreview">
+                            <div class="media-picker-controls">
+                                <input type="text" class="input" id="courseImage" value="8.png">
+                                <div class="media-picker-actions">
+                                    <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                        <i class="fa-solid fa-upload"></i> Upload Image
+                                        <input type="file" accept="image/*" hidden data-upload-target="courseImage" data-preview-target="courseImgPreview">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="courseModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Course</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =========================================================
+     ACHIEVER MODAL
+     ========================================================= -->
+<div class="modal-backdrop" id="achieverModal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="achieverModalTitle">Add Student Achiever</h3>
+            <button type="button" class="btn btn-secondary btn-icon" data-close-modal="achieverModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="achieverForm">
+            <div class="modal-body">
+                <input type="hidden" id="achieverEditIndex">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Student Full Name *</label>
+                        <input type="text" class="input" id="achName" required>
+                    </div>
+                    <div class="field">
+                        <label>Exam / Filter Category</label>
+                        <select class="select" id="achCategory">
+                            <option value="Board Topper">Board Topper</option>
+                            <option value="Joint Entrance">Joint Entrance</option>
+                            <option value="NEET">NEET</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Highlight Badge (Optional)</label>
+                        <input type="text" class="input" id="achBadge" placeholder="e.g. (IIT KHARAGPUR)">
+                    </div>
+                    <div class="field">
+                        <label>Visibility</label>
+                        <select class="select" id="achActive">
+                            <option value="true">Visible</option>
+                            <option value="false">Hidden</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>Achievement / Score Details *</label>
+                        <textarea class="textarea" id="achAchievement" required></textarea>
+                    </div>
+                    <div class="field full">
+                        <label>Student Photograph</label>
+                        <div class="media-picker">
+                            <img src="1 (2).jpeg" alt="Student" class="media-thumb" id="achImgPreview">
+                            <div class="media-picker-controls">
+                                <input type="text" class="input" id="achImage" value="1 (2).jpeg">
+                                <div class="media-picker-actions">
+                                    <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                        <i class="fa-solid fa-upload"></i> Upload Photo
+                                        <input type="file" accept="image/*" hidden data-upload-target="achImage" data-preview-target="achImgPreview">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="achieverModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Achiever</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =========================================================
+     GALLERY MEDIA MODAL
+     ========================================================= -->
+<div class="modal-backdrop" id="mediaModal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="mediaModalTitle">Add Gallery Media</h3>
+            <button type="button" class="btn btn-secondary btn-icon" data-close-modal="mediaModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="mediaForm">
+            <div class="modal-body">
+                <input type="hidden" id="mediaEditIndex">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Media Type</label>
+                        <select class="select" id="mediaType">
+                            <option value="photo">Photo</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Visibility</label>
+                        <select class="select" id="mediaActive">
+                            <option value="true">Visible</option>
+                            <option value="false">Hidden</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>Caption / Label *</label>
+                        <input type="text" class="input" id="mediaCaption" placeholder="e.g. Classroom Moments" required>
+                    </div>
+                    <div class="field full">
+                        <label>Source File Path / URL / Upload</label>
+                        <input type="text" class="input" id="mediaSrc" placeholder="e.g. photo.jpg or videos/video1.mp4" required>
+                        <div class="media-picker-actions" style="margin-top:8px;">
+                            <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                                <i class="fa-solid fa-upload"></i> Upload Photo (Auto Cloud)
+                                <input type="file" accept="image/*" hidden data-upload-target="mediaSrc">
+                            </label>
+                            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Video/Photo to Firebase
+                                <input type="file" accept="image/*,video/*" hidden id="mediaFirebaseUploadInput">
+                            </label>
+                            <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                                <i class="fa-brands fa-google-drive"></i> Upload Photo/Video to Drive
+                                <input type="file" accept="image/*,video/*" hidden id="mediaDriveUploadInput">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="mediaModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Media Item</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =========================================================
+     MANUAL ENQUIRY MODAL
+     ========================================================= -->
+<div class="modal-backdrop" id="enquiryModal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3>Add Walk-In / Phone Lead</h3>
+            <button type="button" class="btn btn-secondary btn-icon" data-close-modal="enquiryModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="manualEnquiryForm">
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Student Name *</label>
+                        <input type="text" class="input" id="manEnqName" required>
+                    </div>
+                    <div class="field">
+                        <label>10-Digit Mobile *</label>
+                        <input type="tel" class="input" id="manEnqPhone" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+                    <div class="field">
+                        <label>Current Class</label>
+                        <input type="text" class="input" id="manEnqClass" placeholder="e.g. Class 11">
+                    </div>
+                    <div class="field">
+                        <label>Interested Course</label>
+                        <select class="select" id="manEnqCourse"></select>
+                    </div>
+                    <div class="field full">
+                        <label>Notes / Message</label>
+                        <textarea class="textarea" id="manEnqMsg"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="enquiryModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Log Enquiry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =========================================================
+     CONFIRM ACTION MODAL (RELIABLE IN-APP CONFIRMATION)
+     ========================================================= -->
+<div class="modal-backdrop" id="confirmActionModal" style="z-index:6500;">
+    <div class="modal-dialog" style="max-width:430px;">
+        <div class="modal-header">
+            <h3 id="confirmModalTitle">Confirm Delete</h3>
+            <button type="button" class="btn btn-secondary btn-icon" id="confirmModalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <p id="confirmModalMessage" style="font-size:14px;color:var(--text-secondary);line-height:1.6;"></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="confirmModalCancelBtn">Cancel</button>
+            <button type="button" class="btn btn-danger-outline" id="confirmModalConfirmBtn" style="background:var(--danger);color:#fff;border-color:var(--danger);">
+                <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="site-config.js"></script>
+<script src="google-drive.js"></script>
+<script type="module" src="firebase-bridge.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

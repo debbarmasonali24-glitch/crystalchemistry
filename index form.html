@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Admission Enquiry | Crystal Chemistry Classes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f8fd;
+            color: #172c45;
+            min-height: 100vh;
+        }
+
+        .form-header {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.04);
+        }
+
+        .form-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #173b63;
+        }
+
+        .form-brand img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .form-brand h2 {
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+
+        .form-brand span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #71849a;
+        }
+
+        .back-home {
+            color: #246da5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-main {
+            padding: 65px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            padding: 42px;
+            border-radius: 22px;
+            box-shadow: 0 15px 55px rgba(31, 77, 119, 0.09);
+        }
+
+        .form-label {
+            color: #3282b8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .form-card h1 {
+            font-size: clamp(28px, 5vw, 39px);
+            margin-top: 14px;
+            line-height: 1.2;
+        }
+
+        .form-card h1 span {
+            color: #3282b8;
+        }
+
+        .form-description {
+            color: #718096;
+            line-height: 1.7;
+            margin: 15px 0 30px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce5ee;
+            border-radius: 10px;
+            background: #fbfdff;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3282b8;
+            box-shadow: 0 0 0 3px rgba(50,130,184,0.10);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-button {
+            width: 100%;
+            border: none;
+            padding: 17px;
+            border-radius: 12px;
+            background: #247bb5;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #175c91;
+            transform: translateY(-2px);
+        }
+
+        .submit-button i {
+            margin-right: 8px;
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 12px;
+            color: #8190a0;
+            margin-top: 17px;
+            line-height: 1.6;
+        }
+
+        .form-footer {
+            text-align: center;
+            padding: 25px;
+            color: #8090a0;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+
+            .form-header {
+                padding: 14px 16px;
+            }
+
+            .form-brand img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .form-brand h2 {
+                font-size: 16px;
+            }
+
+            .form-brand span {
+                font-size: 9px;
+            }
+
+            .back-home {
+                font-size: 12px;
+            }
+
+            .form-main {
+                padding: 30px 14px;
+            }
+
+            .form-card {
+                padding: 27px 20px;
+                border-radius: 17px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="form-header">
+
+        <a href="index.html" class="form-brand">
+
+            <img src="LOGO.png" alt="Crystal Logo">
+
+            <div>
+                <h2>CRYSTAL</h2>
+                <span>CHEMISTRY CLASSES</span>
+            </div>
+
+        </a>
+
+        <a href="index.html" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i> Home
+        </a>
+
+    </header>
+
+
+    <!-- ADMISSION FORM -->
+
+    <main class="form-main">
+
+        <div class="form-card">
+
+            <span class="form-label">
+                STUDENT ENQUIRY FORM
+            </span>
+
+            <h1>
+                Start Your <span>Learning Journey.</span>
+            </h1>
+
+            <p class="form-description">
+                Fill in your details below. Our teacher will
+                contact you through WhatsApp regarding your
+                selected chemistry course.
+            </p>
+
+
+            <form id="courseEnquiryForm">
+
+                <div class="form-group">
+
+                    <label for="studentName">Student Full Name *</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentPhone">Mobile Number *</label>
+
+                    <input
+                        type="tel"
+                        id="studentPhone"
+                        placeholder="Enter your mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentClass">Current Class *</label>
+
+                    <select id="studentClass" required>
+
+                        <option value="">Select your class</option>
+                        <option>Class 6</option>
+                        <option>Class 7</option>
+                        <option>Class 8</option>
+                        <option>Class 9</option>
+                        <option>Class 10</option>
+                        <option>Class 11</option>
+                        <option>Class 12</option>
+                        <option>Repeater</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="courseName">Select Course *</label>
+
+                    <select id="courseName" required>
+
+                        <option value="">Select your course</option>
+                        <option>Class 8 Chemistry</option>
+                        <option>Class 9 Chemistry</option>
+                        <option>Class 10 Chemistry</option>
+                        <option>Class 11 Chemistry</option>
+                        <option>Class 12 Chemistry</option>
+                        <option>NEET Chemistry</option>
+                        <option>Foundation</option>
+                        <option>Repeaters</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentMessage">Your Message (Optional)</label>
+
+                    <textarea
+                        id="studentMessage"
+                        placeholder="Any questions about the course?"></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-button">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Submit Application
+
+                </button>
+
+                <p class="form-note">
+                    Your enquiry will open directly in WhatsApp.
+                    Please press Send in WhatsApp to submit it to our teacher.
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <footer class="form-footer">
+
+        © 2026 Crystal Chemistry Classes.
+        All Rights Reserved.
+
+    </footer>
+
+
+    <!-- WHATSAPP REDIRECTION & ADMIN SYNC -->
+
+    <script src="site-config.js"></script>
+    <script type="module" src="firebase-bridge.js"></script>
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.CrystalCMS) {
+                window.CrystalCMS.applyToEnquiryForm();
+                window.CrystalCMS.bindLiveSync(function () {
+                    window.CrystalCMS.applyToEnquiryForm();
+                });
+            }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+
+        const selectedCourse = params.get("course");
+
+        const courseSelect = document.getElementById("courseName");
+
+        if (selectedCourse && courseSelect) {
+
+            const options = Array.from(courseSelect.options);
+
+            const matchedOption = options.find(option =>
+                option.value.toLowerCase() === selectedCourse.toLowerCase()
+            );
+
+            if (matchedOption) {
+                courseSelect.value = matchedOption.value;
+            }
+
+        }
+
+
+        document.getElementById("courseEnquiryForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("studentName").value.trim();
+
+            const phone = document.getElementById("studentPhone").value.trim();
+
+            const studentClass = document.getElementById("studentClass").value;
+
+            const course = document.getElementById("courseName").value;
+
+            const message = document.getElementById("studentMessage").value.trim();
+
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            let whatsappNumber = "918837425217";
+            if (window.CrystalCMS) {
+                const cfg = window.CrystalCMS.getConfig();
+                if (cfg.contact && cfg.contact.whatsappNumber) {
+                    whatsappNumber = cfg.contact.whatsappNumber;
+                }
+                const savedEnquiry = window.CrystalCMS.addEnquiry({
+                    name: name,
+                    phone: phone,
+                    studentClass: studentClass,
+                    course: course,
+                    message: message,
+                    source: "Enquiry Form"
+                });
+                if (window.CrystalCloudSync) {
+                    try {
+                        await window.CrystalCloudSync.pushEnquiryToFirestore(savedEnquiry);
+                    } catch (err) {
+                        // Cloud sync is optional; local record is already saved
+                    }
+                }
+            }
+
+            const whatsappMessage =
+
+                "NEW COURSE ENQUIRY\n\n" +
+
+                "Student Name: " + name + "\n" +
+
+                "Mobile Number: " + phone + "\n" +
+
+                "Current Class: " + studentClass + "\n" +
+
+                "Interested Course: " + course + "\n" +
+
+                "Message: " + (message || "No additional message") + "\n\n" +
+
+                "Enquiry from Crystal Chemistry Classes Website.";
+
+
+            const whatsappURL =
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                encodeURIComponent(whatsappMessage);
+
+
+            window.location.href = whatsappURL;
+
+        });
+
+    </script>
+
+</body>
+</html>
